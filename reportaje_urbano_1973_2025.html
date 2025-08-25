@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reportaje interaktiboa — Musika urbanoaren bilakaera (1973–2025)</title>
+  <meta name="description" content="Hip‑hoparen jaiotzatik streaming garaira: reportaje interaktiboa, audio eta bideoarekin, 1973tik 2025era."/>
+  <style>
+    :root{
+      --bg:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --chip:#f1f5f9; --ring:#111827;
+      --accent:#0f172a; --brand:#111827;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Noto Sans",Cantarell,"Helvetica Neue",Arial,"Apple Color Emoji","Segoe UI Emoji"}
+    a{color:inherit}
+    h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+    h2{font-size:22px;margin:0 0 8px}
+    h3{font-size:18px;margin:0 0 6px}
+    p{margin:0 0 12px}
+    .wrap{max-width:1200px;margin:0 auto;padding:20px}
+    header.hero{padding:48px 0 24px;border-bottom:1px solid var(--line)}
+    header.hero .kicker{letter-spacing:.04em;font-size:12px;text-transform:uppercase;color:var(--muted)}
+    header.hero .dek{color:var(--muted);max-width:70ch}
+    .byline{font-size:14px;color:var(--muted)}
+    nav.top{position:sticky;top:0;background:rgba(255,255,255,.85);backdrop-filter:saturate(140%) blur(6px);border-bottom:1px solid var(--line);z-index:50}
+    nav.top .inner{max-width:1200px;margin:0 auto;display:flex;gap:10px;align-items:center;padding:8px 20px}
+    nav.top a{font-size:14px;padding:6px 10px;border-radius:10px}
+    nav.top a.active{background:#111827;color:#fff}
+
+    .grid{display:grid;grid-template-columns:1fr;gap:20px}
+    @media(min-width:1024px){.grid{grid-template-columns:minmax(0,1fr) 420px}}
+    .chapter{padding:16px;border-bottom:1px solid var(--line)}
+    .chapter h2{display:flex;gap:10px;align-items:baseline}
+    .chapter .year{font-size:14px;color:var(--muted)}
+    .chapter .lead{font-weight:600}
+    .chapters{scroll-margin-top:60px}
+
+    aside.sticky{position:sticky;top:64px;align-self:start;height:calc(100vh - 80px)}
+    .card{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff}
+    .media{display:flex;flex-direction:column;gap:12px;height:100%}
+    .media h3{margin-bottom:4px}
+    .media .box{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+    .media .box.ratio{aspect-ratio:16/9}
+    iframe{display:block;border:0;width:100%;height:100%}
+    .chips{display:flex;flex-wrap:wrap;gap:6px}
+    .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:999px;background:var(--chip);font-size:12px}
+
+    .kpis{display:grid;grid-template-columns:1fr;gap:12px}
+    @media(min-width:680px){.kpis{grid-template-columns:1fr 1fr}}
+    .kpi{border:1px solid var(--line);border-radius:12px;padding:12px}
+    .kpi .num{font-size:28px;font-weight:700}
+    .small{font-size:12px;color:var(--muted)}
+
+    .chart{width:100%;height:220px;border:1px solid var(--line);border-radius:12px;display:block}
+
+    footer.foot{margin:24px 0 48px; padding-top:12px;border-top:1px solid var(--line)}
+    .sources li{margin:4px 0}
+    .btn{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+    .btn:hover{background:#f8fafc}
+
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+    /* Map */
+    #map{width:100%;height:320px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+    .leaflet-container{font:12px/1.4 system-ui}
+  </style>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin></script>
+</head>
+<body>
+  <nav class="top">
+    <div class="inner">
+      <strong style="margin-right:6px">Musika urbanoa</strong>
+      <a href="#c-1973" class="toc">1973</a>
+      <a href="#c-1985" class="toc">1985</a>
+      <a href="#c-1990" class="toc">1990ak</a>
+      <a href="#c-2004" class="toc">2004</a>
+      <a href="#c-2010" class="toc">2010ak</a>
+      <a href="#c-2016" class="toc">2016→</a>
+      <a href="#c-2017" class="toc">2017</a>
+      <a href="#c-2020" class="toc">2020ak (ES)</a>
+      <a href="#c-2025" class="toc">2025</a>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="kicker">Reportaje interaktiboa</div>
+      <h1>Musika urbanoaren bilakaera: Bronxetik mundura (1973–2025)</h1>
+      <p class="dek">Hip‑hoparen block party xume batetik hasi eta gaur egungo streaming hegemonikara: reggaeton, trap latino eta dembowen istorio gurutzatua, audio eta bideo interaktiboekin.</p>
+      <p class="byline">Testua: Zu — Diseinua eta kodea: interaktiboa (HTML + JS)</p>
+    </header>
+
+    <main class="grid">
+      <section class="chapters">
+        <!-- CHAPTERS -->
+        <article id="c-1973" class="chapter" data-year="1973" data-youtube="DJ Kool Herc block party 1973" data-tags="Hip‑hop;AEB;Bronx" data-hub="Bronx">
+          <h2><span>Bronxeko festa</span> <span class="year">(1973)</span></h2>
+          <p class="lead">1973ko abuztuaren 11n, DJ Kool Herc-en block party batean, break-ak luzatzeko teknikak —bi platerekin— hip‑hoparen oinarriak finkatu zituen.</p>
+          <p>Festa hartan, kale‑kulturaren hiru zutabeak kristalizatu ziren: musika (DJ‑ak eta samplinga), dantza (breakdance) eta ahotsa (MC‑ing). Hortik jaio zen gaurko musika urbanoaren lehen kapitulua.</p>
+        </article>
+
+        <article id="c-1985" class="chapter" data-year="1985" data-youtube="Under Mi Sleng Teng 1985" data-tags="Dancehall;Jamaika;digitala" data-hub="Kingston">
+          <h2><span>Dancehall digitala</span> <span class="year">(1985)</span></h2>
+          <p class="lead">Wayne Smith-en <em>“Under Mi Sleng Teng”</em> riddim digitalak ekoizpena merketu eta azkartu zuen; Panaman, reggae‑a gaztelaniaz kantatzen hasi ziren, dembowaren haziak ereinez.</p>
+          <p>Teknologia aldaketak —sintetizadore merkeak, druma‑makinak— Karibeko soinuak eraldatu zituen. Hori gabe, zaila litzateke geroagoko reggaetonaren arrakasta ulertzea.</p>
+        </article>
+
+        <article id="c-1990" class="chapter" data-year="1990" data-youtube="Shabba Ranks Dem Bow" data-tags="Dembow;Jamaika;Puerto Rico;Vico C" data-hub="San Juan">
+          <h2><span>3‑3‑2 erritmoa eta underground borikua</span> <span class="year">(1990ak)</span></h2>
+          <p class="lead"><em>“Dem Bow”</em> eredu erritmikoak (3‑3‑2) gaurko reggaeton eta dembowaren oinarria ezarri zuen; Puerto Ricon, Vico C bezalakoek hip‑hop espainieraz bultzatu zuten.</p>
+          <p>“Underground” boriku horretatik, reggaetona jaio zen: kale‑kontakizunak, dantzarako groovea eta ekoizpen azkarra.</p>
+        </article>
+
+        <article id="c-2004" class="chapter" data-year="2004" data-youtube="Daddy Yankee Gasolina" data-tags="Reggaeton;hit globala" data-hub="San Juan">
+          <h2><span>“Gasolina”ren eztanda</span> <span class="year">(2004)</span></h2>
+          <p class="lead">Daddy Yankeen <em>“Gasolina”</em> mundu osoko irrati eta klubetara iritsi zen, eta reggaetoiak ate nagusiak jo zituen.</p>
+          <p>Ordutik aurrera, generoaren presentzia nagusitu zen pop globalean, kolaborazio eta remix sareen bidez.</p>
+        </article>
+
+        <article id="c-2010" class="chapter" data-year="2010" data-youtube="Medellin reggaeton J Balvin Nicky Jam Maluma" data-tags="Streaming;Kolonbia;Medellin;Dembow DO" data-hub="Medellin">
+          <h2><span>Plataformen aroa eta hub berriak</span> <span class="year">(2010ak)</span></h2>
+          <p class="lead">Streaming plataformek hedapena azkartu zuten; Medellín bihurtu zen reggaetonaren polo eta dembow dominikarrak klubak konkistatu zituen.</p>
+          <p>Nazioarteko kolaborazioek eta sare sozialek talentua eta erritmoak mugitzen dituzte gaur egun: mugak lausotuta, estiloak nahasi egiten dira.</p>
+        </article>
+
+        <article id="c-2016" class="chapter" data-year="2016" data-youtube="Bad Bunny Anuel AA Ozuna Latin Trap" data-tags="Trap;Puerto Rico;Bad Bunny" data-hub="San Juan">
+          <h2><span>Trap latinoa eta fenomeno globala</span> <span class="year">(2016→)</span></h2>
+          <p class="lead">Anuel AA, Ozuna eta <strong>Bad Bunny</strong> bezalako artistek trap‑a eta reggaetona uztartuta, mundu osoa iritsi zuten; Bad Bunny 2020–2022an Spotify‑n #1 izan zen.</p>
+          <p>Estetikoki eta soinu aldetik, kaleko kodeak pop‑aren erdigunera heldu ziren.</p>
+        </article>
+
+        <article id="c-2017" class="chapter" data-year="2017" data-youtube="Luis Fonsi Despacito" data-tags="Latin wave;rekorrak" data-hub="Global">
+          <h2><span>“Despacito” eta latin wave</span> <span class="year">(2017)</span></h2>
+          <p class="lead">Luis Fonsi & Daddy Yankee‑ren <em>“Despacito”</em> errekorrak hausten ditu eta latin wave azkartzen du.</p>
+          <p>Espainiera eta Karibeko erritmoak pop globalean erabat txertatzen dira.</p>
+        </article>
+
+        <article id="c-2020" class="chapter" data-year="2020" data-youtube="Bizarrap Quevedo Session 52" data-tags="Espainia;Trap ES;C. Tangana;Rosalia;Quevedo" data-hub="Madrid">
+          <h2><span>Espainiako eszena: trap‑etik fusioetara</span> <span class="year">(2020ak)</span></h2>
+          <p class="lead">PXXR GVNG‑tik hasita, C. Tangana‑ren <em>El Madrileño</em> eta Rosalía‑ren <em>Motomami</em> lanek tradizioa eta berrikuntza nahastu dituzte; Bizarrap × Quevedo #52 Spotify‑n #1 globalean.</p>
+          <p>Pop‑urbanoaren fusioak eta sesio formatuak (study sessions) Europa‑Hegoamerikaren arteko zubia indartu dute.</p>
+        </article>
+
+        <article id="c-2025" class="chapter" data-year="2025" data-youtube="IFPI Global Music Report 2024 2025" data-tags="IFPI;LatAm;streaming" data-hub="Global">
+          <h2><span>2025: datuek diote</span> <span class="year">(IFPI)</span></h2>
+          <p class="lead">IFPIren arabera (2024ko datuak): diru‑sarrerak +%4,8 munduan; Latinoamerikan +%22,5. Streamingak pisu nagusia du.</p>
+          <div class="kpis">
+            <div class="kpi">
+              <div class="num" id="revGrowth">+4,8%</div>
+              <div class="small">Mundu mailako diru‑sarreren hazkundea (2024)</div>
+            </div>
+            <div class="kpi">
+              <div class="num" id="latamGrowth">+22,5%</div>
+              <div class="small">LatAm eskualdeko hazkundea (2024)</div>
+            </div>
+            <div class="kpi">
+              <canvas id="streamShare" class="chart" aria-label="Streamingaren pisua"></canvas>
+              <div class="small">Streamingaren pisua: Globala ~%69; LatAm ~%87,8</div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <aside class="sticky">
+        <div class="media card">
+          <div>
+            <h3>Multimedia panela</h3>
+            <p class="small">Atala aldatzean, bideo bilaketa eta etiketak eguneratzen dira. Audio botoiekin groove‑aren adibideak entzun.</p>
+          </div>
+          <div class="chips" id="chips"></div>
+          <div class="box ratio">
+            <iframe id="yt" title="YouTube bilaketa" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 8px">Audio demoak</h3>
+            <div class="row" style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn" id="playDembow">Dembow 96 BPM ▶︎</button>
+              <button class="btn" id="stopDembow">Gelditu ⏹</button>
+              <button class="btn" id="playBoomBap">Boom‑bap 90 BPM ▶︎</button>
+              <button class="btn" id="stopBoomBap">Gelditu ⏹</button>
+            </div>
+            <p class="small" style="margin-top:8px">Web Audio API bidez sortutako erritmo sinpleak (copyrightik gabe).</p>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 8px">Iturriak</h3>
+            <ul class="small" style="padding-left:18px;margin:0">
+              <li><a href="https://www.britannica.com/biography/Kool-Herc" target="_blank" rel="noreferrer">DJ Kool Herc — Britannica</a></li>
+              <li><a href="https://www.theguardian.com/music/2014/feb/20/wayne-smith-sleng-teng-revolutionised-dancehall-reggae" target="_blank" rel="noreferrer">“Sleng Teng” — The Guardian</a></li>
+              <li><a href="https://www.berklee.edu/berklee-now/news/what-is-dembow-tracing-the-roots-of-a-global-phenomenon" target="_blank" rel="noreferrer">Dembow — Berklee</a></li>
+              <li><a href="https://blogs.loc.gov/now-see-hear/2024/09/gasolina/" target="_blank" rel="noreferrer">“Gasolina” — Library of Congress</a></li>
+              <li><a href="https://www.ifpi.org/ifpi-amidst-highly-competitive-market-global-recorded-music-revenues-grew-4-8-in-2024/" target="_blank" rel="noreferrer">IFPI 2025 — Global Music Report</a></li>
+              <li><a href="https://newsroom.spotify.com/2022-12-13/spotify-celebrates-3-years-of-record-breaking-bad-bunny-streaming-with-a-mexico-city-fiesta/" target="_blank" rel="noreferrer">Bad Bunny — Spotify Newsroom</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3 style="margin:0 0 8px">Hiri-hub maparen geruza</h3>
+          <div id="map" aria-label="Mapa: Bronx, Kingston, Panama City, San Juan, Medellín, Santo Domingo, Madrid, Barcelona, London"></div>
+          <p class="small" style="margin-top:8px">Markatzaile batean klik eginez, dagokion kapitulura joango zara. Kapitulua ikuskatzean, mapa automatikoki mugituko da.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="foot">
+      <button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Gora ⤴︎</button>
+    </footer>
+  </div>
+
+  <script>
+    // ===== Scroll TOC aktibazioa =====
+    const tocLinks = Array.from(document.querySelectorAll('nav.top a.toc'));
+    const chapters = Array.from(document.querySelectorAll('.chapter'));
+    const yt = document.getElementById('yt');
+    const chips = document.getElementById('chips');
+
+    const io = new IntersectionObserver((entries)=>{
+      const vis = entries.filter(e=>e.isIntersecting).sort((a,b)=> b.intersectionRatio - a.intersectionRatio)[0];
+      if(!vis) return;
+      const id = '#'+vis.target.id;
+      tocLinks.forEach(a=> a.classList.toggle('active', a.getAttribute('href')===id));
+      updateMedia(vis.target);
+    }, {rootMargin:'-30% 0px -50% 0px', threshold:[0, .25, .5, .75, 1]});
+    chapters.forEach(c=> io.observe(c));
+
+    function updateMedia(chapter){
+      const q = encodeURIComponent(chapter.dataset.youtube + ' official');
+      yt.src = `https://www.youtube.com/embed?listType=search&list=${q}`;
+      chips.innerHTML = '';
+      const year = chapter.dataset.year;
+      const tags = (chapter.dataset.tags||'').split(';').filter(Boolean);
+      const spanY = document.createElement('span'); spanY.className='chip'; spanY.textContent = year; chips.appendChild(spanY);
+      tags.forEach(t=>{ const s=document.createElement('span'); s.className='chip'; s.textContent=t; chips.appendChild(s); });
+    }
+
+    // Inizializatu lehen kapitulua
+    updateMedia(document.querySelector('.chapter'));
+
+    // ===== Web Audio API demoak =====
+    const AudioDemo = {
+      ctx:null, noise:null, sched:null, lookahead:25, horizon:.1,
+      init(){ if(!this.ctx){ this.ctx = new (window.AudioContext||window.webkitAudioContext)(); this.noise=this.noise||this.makeNoise(); } },
+      makeNoise(){ const ctx=this.ctx; const b=ctx.createBuffer(1, ctx.sampleRate*1, ctx.sampleRate); const d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; return b; },
+      kick(t){ const ctx=this.ctx; const o=ctx.createOscillator(); const g=ctx.createGain(); o.type='sine'; o.frequency.setValueAtTime(150,t); o.frequency.exponentialRampToValueAtTime(55,t+0.12); g.gain.setValueAtTime(1,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.15); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t+0.2); },
+      snare(t){ const ctx=this.ctx; const s=ctx.createBufferSource(); s.buffer=this.noise; const bp=ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=1800; const g=ctx.createGain(); g.gain.setValueAtTime(0.3,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.12); s.connect(bp).connect(g).connect(ctx.destination); s.start(t); s.stop(t+0.2); },
+      hat(t){ const ctx=this.ctx; const s=ctx.createBufferSource(); s.buffer=this.noise; const hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=6000; const g=ctx.createGain(); g.gain.setValueAtTime(0.12,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.05); s.connect(hp).connect(g).connect(ctx.destination); s.start(t); s.stop(t+0.06); },
+      start(pattern){ this.init(); this.stop(); const ctx=this.ctx; const step=60/pattern.bpm/4; let i=0; let t=ctx.currentTime + 0.05; const tick=()=>{ while(t < ctx.currentTime + this.horizon){ const p = pattern.steps[i % pattern.steps.length]; if(p.k) this.kick(t); if(p.s) this.snare(t); if(p.h) this.hat(t); t+=step; i++; } this.sched=setTimeout(tick, this.lookahead); }; tick(); },
+      stop(){ if(this.sched) clearTimeout(this.sched); this.sched=null; }
+    };
+
+    const DEMBOW = { bpm:96, steps:[
+      {k:1,h:1},{h:1},{s:1,h:1},{h:1}, {k:1,h:1},{h:1},{s:1,h:1},{h:1},
+      {k:1,h:1},{h:1},{s:1,h:1},{h:1}, {k:1,h:1},{h:1},{s:1,h:1},{h:1},
+    ]};
+    const BOOMBAP = { bpm:90, steps:[
+      {k:1,h:1},{h:1},{h:1},{h:1}, {s:1,h:1},{h:1},{h:1},{h:1},
+      {k:1,h:1},{h:1},{h:1},{h:1}, {s:1,h:1},{h:1},{h:1},{h:1},
+    ]};
+
+    document.getElementById('playDembow').onclick=()=>AudioDemo.start(DEMBOW);
+    document.getElementById('stopDembow').onclick=()=>AudioDemo.stop();
+    document.getElementById('playBoomBap').onclick=()=>AudioDemo.start(BOOMBAP);
+    document.getElementById('stopBoomBap').onclick=()=>AudioDemo.stop();
+
+    // ===== Mini‑chart: streamingaren pisua (canvas 2D) =====
+    const canvas = document.getElementById('streamShare');
+    const ctx = canvas.getContext('2d');
+    function drawBars(){
+      const W = canvas.clientWidth, H = canvas.clientHeight; canvas.width=W; canvas.height=H;
+      const data=[{label:'Globala', val:69},{label:'LatAm', val:87.8}];
+      const max=100; const pad=24; const barW = (W - pad*3)/2; const base=H - pad*2; ctx.clearRect(0,0,W,H);
+      ctx.font='12px system-ui'; ctx.textBaseline='middle';
+      data.forEach((d,i)=>{
+        const x = pad + i*(barW+pad); const y = pad; const h = base * (d.val/max);
+        // background
+        ctx.fillStyle='#e5e7eb'; ctx.fillRect(x, pad, barW, base);
+        // value
+        ctx.fillStyle='#111827'; ctx.fillRect(x, pad + (base - h), barW, h);
+        // labels
+        ctx.fillStyle='#111827'; ctx.textAlign='start'; ctx.fillText(d.label, x, H - pad/2);
+        ctx.textAlign='right'; ctx.fillText(d.val + '%', x + barW, pad + (base - h) - 8);
+        ctx.textAlign='start';
+      });
+    }
+    drawBars();
+    window.addEventListener('resize', drawBars);
+
+    // ===== Leaflet mapa: hiri-hubak =====
+    const HUBS = {
+      "Bronx": {lat:40.8429, lng:-73.8654, chapters:['c-1973']},
+      "Kingston": {lat:17.9927, lng:-76.7920, chapters:['c-1985','c-1990']},
+      "Panama City": {lat:8.9824, lng:-79.5199, chapters:['c-1985']},
+      "San Juan": {lat:18.4655, lng:-66.1057, chapters:['c-1990','c-2004','c-2016']},
+      "Medellin": {lat:6.2442, lng:-75.5812, chapters:['c-2010']},
+      "Santo Domingo": {lat:18.4861, lng:-69.9312, chapters:['c-2010']},
+      "Madrid": {lat:40.4168, lng:-3.7038, chapters:['c-2020']},
+      "Barcelona": {lat:41.3874, lng:2.1686, chapters:['c-2020']},
+      "London": {lat:51.5072, lng:-0.1276, chapters:['c-1990']},
+      "Global": {lat:20, lng:0, chapters:['c-2017','c-2025']}
+    };
+
+    let map, markers=[];
+    function initMap(){
+      map = L.map('map', {scrollWheelZoom:true, zoomControl:true}).setView([20,0], 2);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '&copy; OpenStreetMap'}).addTo(map);
+      // Markers
+      Object.entries(HUBS).forEach(([name,info])=>{
+        const m = L.marker([info.lat, info.lng]).addTo(map);
+        const links = info.chapters.map(id=>`<a href="#${id}" data-jump="${id}">${id.replace('c-','')}</a>`).join(' · ');
+        m.bindPopup(`<strong>${name}</strong><br/>${links}`);
+        m.on('popupopen', (e)=>{
+          const el = e.popup._contentNode; el.querySelectorAll('a[data-jump]').forEach(a=> a.onclick = (ev)=>{ ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({behavior:'smooth'}); });
+        });
+        markers.push(m);
+      });
+    }
+    initMap();
+
+    function flyToHub(h){
+      const k = HUBS[h]; if(!k||!map) return; map.flyTo([k.lat,k.lng], Math.min(map.getZoom(), 5), {duration:0.8});
+    }
+
+    // Lotu kapitulua → mapa
+    function updateMapForChapter(chapter){
+      const hub = chapter.dataset.hub; if(!hub) return; flyToHub(hub);
+    }
+
+    // Deitu updateMedia-ren ostean ere
+    const _oldUpdateMedia = updateMedia;
+    updateMedia = function(ch){ _oldUpdateMedia(ch); updateMapForChapter(ch); };
+  </script>
+</body>
+</html>
